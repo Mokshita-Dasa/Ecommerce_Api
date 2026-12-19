@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>My Orders</h1>
+
+    {% for order in orders %}
+    <div class="product">
+        <h3>Order ID: {{ order.order_id }}</h3>
+        <p>Total: ₹{{ order.total_amount }}</p>
+        <p>Status: {{ order.order_status }}</p>
+        <p>Date: {{ order.created_at }}</p>
+    </div>
+    {% else %}
+    <p>No orders found.</p>
+    {% endfor %}
+
+    <a href="/products">Continue Shopping</a>
+</body>
+</html>
